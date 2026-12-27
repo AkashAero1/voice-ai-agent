@@ -1,0 +1,50 @@
+[
+  {
+    "customer": "Meena Rathod",
+    "action": "hold",
+    "reason": "Possible danger reported (Burning smell from fridge); a human must call now.",
+    "human_case": {
+      "priority": "urgent"
+    }
+  },
+  {
+    "customer": "Rakesh Patel",
+    "action": "hold",
+    "reason": "No answer after 2 tries; silence is not a cancellation, so the slot is kept until a human checks.",
+    "human_case": {
+      "priority": "normal"
+    }
+  },
+  {
+    "customer": "John Mathew",
+    "action": "free_slot",
+    "reason": "Customer will not be home tomorrow; slot released, a human fixes a new day.",
+    "human_case": {
+      "priority": "normal"
+    }
+  },
+  {
+    "customer": "Farida Shaikh",
+    "action": "hold",
+    "reason": "Customer did not give a clear time or choice, even after a follow-up question.",
+    "human_case": {
+      "priority": "normal"
+    }
+  },
+  {
+    "customer": "Sana Khan",
+    "action": "confirm",
+    "reason": "Customer confirmed the booked slot. Question not in the FAQ, sent to a human: \"How much will the repair cost?\"",
+    "human_case": {
+      "priority": "normal"
+    }
+  },
+  {
+    "customer": "Harish Mehta",
+    "action": "hold",
+    "reason": "Customer asked for no more calls; number blocked, a human checks the visit by text message.",
+    "human_case": {
+      "priority": "normal"
+    }
+  }
+]

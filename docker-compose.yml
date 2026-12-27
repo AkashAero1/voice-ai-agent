@@ -1,0 +1,31 @@
+# Two databases. Ports are unusual on purpose, so they do not clash with
+# a PostgreSQL or MongoDB already installed on your machine.
+services:
+  postgres:
+    image: postgres:16-alpine
+    command: postgres -c timezone=Asia/Kolkata   # so "tomorrow" means tomorrow in India
+    environment:
+      POSTGRES_USER: voice
+      POSTGRES_PASSWORD: voice_local   # local mock data only
+      POSTGRES_DB: voice_agent
+    ports: ["5440:5432"]
+    volumes: [pgdata:/var/lib/postgresql/data]
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U voice -d voice_agent"]
+      interval: 3s
+      timeout: 3s
+      retries: 20
+
+  mongo:
+    image: mongo:7
+    ports: ["27040:27017"]
+    volumes: [mongodata:/data/db]
+    healthcheck:
+      test: ["CMD", "mongosh", "--quiet", "--eval", "db.runCommand({ping:1}).ok"]
+      interval: 5s
+      timeout: 5s
+      retries: 20
+
+volumes:
+  pgdata:
+  mongodata:

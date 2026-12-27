@@ -1,0 +1,86 @@
+{
+  "transcripts": {
+    "_id": "6b314bb0170d509ad41144d6",
+    "visit_id": 7,
+    "customer": "Sana Khan",
+    "saved_at": "2026-12-27 17:32:32.855000",
+    "language": "en",
+    "turns": [
+      {
+        "speaker": "agent",
+        "text": "Hello Sana Khan, this is the repair service. Your microwave visit is tomorrow, 11 AM to 1 PM. Press 1 to confirm tomorrow's visit, 2 to cancel, 3 to reschedule."
+      },
+      {
+        "speaker": "customer",
+        "text": "1"
+      },
+      {
+        "speaker": "agent",
+        "text": "Thank you. Please tell me the problem with the microwave and a landmark near your home. Is 11 AM to 1 PM still fine?"
+      },
+      {
+        "speaker": "customer",
+        "text": "The microwave runs but does not heat food. I live opposite Vesu fire station. How much will the repair cost?"
+      },
+      {
+        "speaker": "agent",
+        "text": "I do not have that information, so I will not guess. A team member will call you with the answer."
+      },
+      {
+        "speaker": "agent",
+        "text": "Your visit is confirmed for tomorrow, 11 AM to 1 PM. Thank you."
+      }
+    ]
+  },
+  "extractions": {
+    "_id": "6b314bb0170d509ad41144d7",
+    "visit_id": 7,
+    "customer": "Sana Khan",
+    "saved_at": "2026-12-27 17:32:32.855000",
+    "details": {
+      "language": "en",
+      "intent": "keep",
+      "problem": "microwave runs but does not heat food",
+      "landmark": "opposite Vesu fire station",
+      "preferred_slot": null,
+      "urgent": false,
+      "question": "How much will the repair cost?"
+    }
+  },
+  "decision_logs": {
+    "_id": "6b314bb0170d509ad41144d8",
+    "visit_id": 7,
+    "customer": "Sana Khan",
+    "saved_at": "2026-12-27 17:32:32.855000",
+    "action": "confirm",
+    "reason": "Customer confirmed the booked slot. Question not in the FAQ, sent to a human: \"How much will the repair cost?\"",
+    "needs_human": true,
+    "priority": "normal",
+    "new_slot": null,
+    "closing": "bye_confirm",
+    "visit_status": "confirmed",
+    "faq": [
+      {
+        "question": "How much will the repair cost?",
+        "found": false,
+        "answer": null,
+        "searched": [
+          "What is the visit charge?",
+          "How can I pay?",
+          "Is there a warranty on repairs?"
+        ]
+      }
+    ],
+    "human_case": {
+      "status": "open",
+      "priority": "normal",
+      "call_back_within": "today",
+      "why": "Customer confirmed the booked slot. Question not in the FAQ, sent to a human: \"How much will the repair cost?\"",
+      "problem": "microwave runs but does not heat food",
+      "landmark": "opposite Vesu fire station",
+      "open_questions": [
+        "How much will the repair cost?"
+      ]
+    }
+  }
+}
