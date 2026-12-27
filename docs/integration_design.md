@@ -3,29 +3,7 @@
 The booking platform stays the owner of bookings. The voice agent is a separate service that reads tomorrow's visits,
 makes the calls and sends back the result.
 
-```mermaid
-flowchart LR
-    subgraph Platform[Existing booking platform]
-        API[Booking API]
-        DASH[Staff dashboard]
-    end
-    subgraph Agent[Voice agent service]
-        SCH[Scheduler, 5 PM daily] --> Q[(Call queue)]
-        Q --> G[LangGraph agents]
-        HOOK[Webhook receiver] --> G
-        G --> PG[(PostgreSQL)]
-        G --> MG[(MongoDB)]
-        PG --> OUT[Outbox sender]
-    end
-    TEL[Twilio or Exotel]
-
-    API -- "1 GET visits" --> SCH
-    G -- "2 start call" --> TEL
-    TEL -- "3 key, speech, call status" --> HOOK
-    OUT -- "4 PATCH visit" --> API
-    OUT -- "5 human case" --> DASH
-    API -- "6 visit changed" --> HOOK
-```
+![The voice agent between the booking platform and Twilio or Exotel](integration_diagram.png)
 
 ## APIs and webhooks
 

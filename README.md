@@ -47,28 +47,9 @@ to try the flow with simple keyword rules.
 
 One run of the graph is one phone call. Boxes are LangGraph nodes, diamonds are conditional routes.
 
-```mermaid
-flowchart TD
-    S([Start call]) --> C[Calling agent<br/>play 1/2/3 menu, save response]
-    C --> R1{Which key?}
-    R1 -- "wrong key or no answer, first time" --> C
-    R1 -- "1, 3 or speech" --> D[Detail agent<br/>ask, listen, extract JSON]
-    R1 -- "2, or second failure" --> X[Decision agent<br/>decide, update schedule, give reason]
-    D --> R2{What is needed?}
-    R2 -- "customer asked something" --> Q[Answer question<br/>RAG over FAQ and prices]
-    R2 -- "missing, vague or slot full" --> D
-    R2 -- "clear, or danger" --> X
-    Q -- "follow-up needed" --> D
-    Q -- "done" --> X
-    X --> R3{Needs a human?}
-    R3 -- yes --> H[Human handoff<br/>open a case with the context]
-    R3 -- no --> M[Save call<br/>MongoDB]
-    H --> M
-    M --> E([End call])
+<img src="docs/flow_diagram.png" width="480" alt="Flow of one call: calling agent, detail agent, RAG, decision agent, human handoff, save">
 
-    S2([After all calls]) --> W[Decision agent<br/>fill free slots from waiting list]
-    W --> M2[Save decisions<br/>MongoDB]
-```
+Source: [`docs/flow_diagram.mmd`](docs/flow_diagram.mmd) (Mermaid).
 
 | Agent | File | Job |
 |---|---|---|
